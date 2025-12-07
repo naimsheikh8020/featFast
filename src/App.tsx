@@ -1,13 +1,12 @@
-import React from 'react'
+import { BrowserRouter } from "react-router-dom";
+import Router from "./Router/Router";
 
 const App = () => {
-  return (
-    <div>
-       <h1 className="text-3xl font-bold underline">
-    Hello world!
-  </h1>
-    </div>
-  )
+   return (
+    <BrowserRouter>
+      <Router />
+    </BrowserRouter>
+  );
 }
 
 export default App
