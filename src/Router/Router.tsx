@@ -6,8 +6,6 @@ import Lager from "../Pages/Lager";
 import Bestellungen from "../Pages/bestellungen";
 
 
-
-
 const Router = () => {
   return (
     <Routes>

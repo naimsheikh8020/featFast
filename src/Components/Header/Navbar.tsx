@@ -1,23 +1,26 @@
-import React from "react";
-import { Columns2,Bell,UserPen   } from 'lucide-react';
+import { Columns2, Bell, UserPen } from "lucide-react";
 
-const Navbar: React.FC = () => {
+interface NavbarProps {
+  onToggleSidebar: () => void;
+}
+
+const Navbar = ({ onToggleSidebar }: NavbarProps)=> {
   return (
-    <>
-      <div>
-        {/* Left Side */}
-        <div>
-          <Columns2/>
-          <h2>FeetF1rst Shoe Finder</h2>
-        </div>
-        {/* Right Side */}
-        <div>
-          <Bell/>
-          <UserPen/>
-        </div>
+    <header className="h-16 bg-white shadow-sm flex items-center justify-between px-4 sticky top-0 z-20">
+      <div className="flex items-center gap-4">
+        <button onClick={onToggleSidebar}>
+          <Columns2 />
+        </button>
+        <h2 className="text-lg font-semibold">FeetF1rst Shoe Finder</h2>
       </div>
-    </>
-  )
+
+      <div className="flex items-center gap-8">
+        <Bell />
+        <UserPen />
+      </div>
+    </header>
+  );
 };
+
 
 export default Navbar;
