@@ -2,6 +2,9 @@ import Credits from "./Credits.svg";
 import Euro from "./Euro.svg";
 import Product from "./Product.svg";
 import AddToCart from "./Add_to_cart.svg";
+import Car from "./Car.svg"
+import Check from "./Check.svg"
+import Product1 from "./Product1.svg"
 import type { DashboardStat } from "../types/dashboard";
 
 export const assets = {
@@ -9,6 +12,9 @@ export const assets = {
   Euro,
   Product,
   AddToCart,
+  Car,
+  Check,
+  Product1
 } as const;
 
 export const dashboardStats: DashboardStat[] = [
@@ -42,7 +48,6 @@ export const dashboardStats: DashboardStat[] = [
   },
 ];
 
-// ✅ Recommendations (fine where they are)
 export type RecommendationType = "success" | "warning" | "neutral";
 
 export interface Recommendation {
