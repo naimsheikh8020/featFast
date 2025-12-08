@@ -1,4 +1,17 @@
-export const initialProducts = [
+export type ChannelType = "online" | "local";
+
+export type Product = {
+  id: number;
+  name: string;
+  brand: string;
+  category: string;
+  price: number;
+  stock: number;
+  shop: ChannelType[];
+  isActive: boolean;
+};
+
+export const initialProducts: Product[] = [
   {
     id: 1,
     name: "Nike Air Max 270",

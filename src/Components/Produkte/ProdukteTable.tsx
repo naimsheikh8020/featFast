@@ -98,7 +98,7 @@ const ProdukteTable = () => {
         </div>
 
         {/* DESKTOP TABLE */}
-        <div className="hidden md:block border border-gray-200 rounded-xl overflow-hidden">
+        <div className="hidden md:block border border-gray-200 rounded-xl overflow-hidden overflow-x-auto">
           <table className="w-full">
             <thead className="bg-gray-50 border-b border-gray-200 text-sm">
               <tr>
