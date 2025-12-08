@@ -1,8 +1,8 @@
-import React from 'react'
+
 
 const Bestellungen = () => {
   return (
-    <div>bestellungen</div>
+    <div>Bestellungen</div>
   )
 }
 

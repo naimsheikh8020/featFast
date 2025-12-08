@@ -3,7 +3,7 @@ import Layout from "./Layout";
 import Dashboard from "../Pages/Dashboard";
 import Produkte from "../Pages/Produkte";
 import Lager from "../Pages/Lager";
-import Bestellungen from "../Pages/bestellungen";
+import Bestellungen from "../Pages/Bestellungen";
 
 
 const Router = () => {
