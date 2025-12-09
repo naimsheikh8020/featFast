@@ -20,7 +20,7 @@ const DashboardCard = ({
       {/* Header */}
       <div className="flex items-center justify-between">
         <p className="text-sm text-gray-500">{title}</p>
-        <img src={icon} alt={title} className="w-5 h-5 opacity-70" />
+        <img src={icon} alt={title} className="w-8 h-8 opacity-70" />
       </div>
 
       {/* Value */}

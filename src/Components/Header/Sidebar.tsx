@@ -3,9 +3,16 @@ import { NavLink } from "react-router-dom";
 
 interface SidebarProps {
   isOpen: boolean;
+  onClose: () => void;
 }
 
-const Sidebar = ({ isOpen }: SidebarProps): JSX.Element => {
+const linkBase =
+  "px-3 py-2 rounded-md font-medium transition-colors";
+
+const activeLink = "bg-orange-600 text-white";
+const inactiveLink = "text-gray-600 hover:bg-gray-50";
+
+const Sidebar = ({ isOpen, onClose }: SidebarProps): JSX.Element => {
   return (
     <aside
       className={`
@@ -15,15 +22,50 @@ const Sidebar = ({ isOpen }: SidebarProps): JSX.Element => {
         ${isOpen ? "translate-x-0" : "-translate-x-full"}
       `}
     >
-      <nav className="p-6 flex flex-col gap-4">
-        <NavLink to="/" end>Dashboard</NavLink>
-        <NavLink to="/produkte">Produkte</NavLink>
-        <NavLink to="/bestellungen">Bestellungen</NavLink>
-        <NavLink to="/lager">Lager & Standorte</NavLink>
+      <nav className="p-6 flex flex-col gap-2">
+        <NavLink
+          to="/"
+          end
+          onClick={onClose}
+          className={({ isActive }) =>
+            `${linkBase} ${isActive ? activeLink : inactiveLink}`
+          }
+        >
+          Dashboard
+        </NavLink>
+
+        <NavLink
+          to="/produkte"
+          onClick={onClose}
+          className={({ isActive }) =>
+            `${linkBase} ${isActive ? activeLink : inactiveLink}`
+          }
+        >
+          Produkte
+        </NavLink>
+
+        <NavLink
+          to="/bestellungen"
+          onClick={onClose}
+          className={({ isActive }) =>
+            `${linkBase} ${isActive ? activeLink : inactiveLink}`
+          }
+        >
+          Bestellungen
+        </NavLink>
+
+        <NavLink
+          to="/lager"
+          onClick={onClose}
+          className={({ isActive }) =>
+            `${linkBase} ${isActive ? activeLink : inactiveLink}`
+          }
+        >
+          Lager & Standorte
+        </NavLink>
       </nav>
     </aside>
   );
 };
-
 
 export default Sidebar;

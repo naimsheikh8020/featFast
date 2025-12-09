@@ -23,16 +23,22 @@ const Layout = (): JSX.Element => {
         {isSidebarOpen && (
           <div
             onClick={closeSidebar}
-            className="
-              fixed inset-0 z-10
-              transition-opacity
-            "
+            className="fixed inset-0 z-10 bg-black/20 backdrop-blur-sm"
           />
         )}
 
-        <Sidebar isOpen={isSidebarOpen} />
-        
-        <main className="p-6 bg-gray-50 min-h-screen">
+        <Sidebar
+          isOpen={isSidebarOpen}
+          onClose={closeSidebar}
+        />
+
+        {/* ✅ MAIN CONTENT BLUR */}
+        <main
+          className={`
+            p-6 bg-gray-50 min-h-screen transition-all duration-300
+            ${isSidebarOpen ? "blur-sm pointer-events-none" : ""}
+          `}
+        >
           <Outlet />
         </main>
       </div>
