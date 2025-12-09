@@ -1,0 +1,108 @@
+import type { StatusSlug, Order } from "./types";
+
+export const statusMap: Record<
+  StatusSlug,
+  { label: string; className: string }
+> = {
+  pending: { label: "Ausstehend", className: "bg-gray-100 text-gray-700" },
+  confirmed: { label: "Bestätigt", className: "bg-blue-100 text-blue-700" },
+  packaging: { label: "In Verpackung", className: "bg-yellow-100 text-yellow-800" },
+  shipped: { label: "Versandt", className: "bg-green-100 text-green-700" },
+  delivered: {
+    label: "Zugestellt",
+    className: "bg-emerald-100 text-emerald-700",
+  },
+};
+
+export const initialOrders: Order[] = [
+  {
+    id: "ORD-2024-001",
+    date: "12.01.2024",
+    customer: "Max Mustermann",
+    product: "Nike Air Max 270",
+    price: "€139.99",
+    status: "shipped",
+    tracking: "DE123456789",
+  },
+  {
+    id: "ORD-2024-002",
+    date: "13.01.2024",
+    customer: "Anna Schmidt",
+    product: "Adidas Ultraboost 22",
+    price: "€179.99",
+    status: "confirmed",
+    tracking: "DE223456781",
+  },
+  {
+    id: "ORD-2024-003",
+    date: "14.01.2024",
+    customer: "Lukas Müller",
+    product: "Puma RS-X",
+    price: "€129.99",
+    status: "pending",
+    tracking: "DE323456782",
+  },
+  {
+    id: "ORD-2024-004",
+    date: "15.01.2024",
+    customer: "Sophie Becker",
+    product: "New Balance 550",
+    price: "€149.99",
+    status: "packaging",
+    tracking: "DE423456783",
+  },
+  {
+    id: "ORD-2024-005",
+    date: "16.01.2024",
+    customer: "Daniel Wagner",
+    product: "Nike Dunk Low",
+    price: "€119.99",
+    status: "shipped",
+    tracking: "DE523456784",
+  },
+  {
+    id: "ORD-2024-006",
+    date: "17.01.2024",
+    customer: "Emily Fischer",
+    product: "Asics Gel-Kayano 30",
+    price: "€189.99",
+    status: "delivered",
+    tracking: "DE623456785",
+  },
+  {
+    id: "ORD-2024-007",
+    date: "18.01.2024",
+    customer: "Jonas Hoffmann",
+    product: "Reebok Classic Leather",
+    price: "€99.99",
+    status: "confirmed",
+    tracking: "DE723456786",
+  },
+  {
+    id: "ORD-2024-008",
+    date: "19.01.2024",
+    customer: "Laura Neumann",
+    product: "Nike Pegasus 40",
+    price: "€159.99",
+    status: "packaging",
+    tracking: "DE823456787",
+  },
+  {
+    id: "ORD-2024-009",
+    date: "20.01.2024",
+    customer: "Tim Schneider",
+    product: "Adidas Forum Low",
+    price: "€109.99",
+    status: "shipped",
+    tracking: "DE923456788",
+  },
+  {
+    id: "ORD-2024-010",
+    date: "21.01.2024",
+    customer: "Mia Keller",
+    product: "Converse Chuck 70",
+    price: "€89.99",
+    status: "delivered",
+    tracking: "DE103456789",
+  },
+];

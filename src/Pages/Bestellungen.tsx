@@ -1,5 +1,6 @@
 import { assets } from "../assets/assets"
 import BestellungenCard from "../Components/Bestellungen/BestellungenCard"
+import BestellungenTable from "../Components/Bestellungen/BestellungeTable"
 import Heading from "../Components/Heading/Heading"
 
 const Bestellungen = () => {
@@ -11,6 +12,8 @@ const Bestellungen = () => {
         <BestellungenCard title="Zu kommissionieren" productNumber={3} img={assets.Product1}/>
         <BestellungenCard title="Versendet (heute)" productNumber={12} img={assets.Car}/>
       </div>
+      <BestellungenTable/>
+
     </div>
   )
 }
