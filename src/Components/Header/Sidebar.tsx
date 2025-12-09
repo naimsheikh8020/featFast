@@ -54,7 +54,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps): JSX.Element => {
           Bestellungen
         </NavLink>
 
-        <NavLink
+        {/* <NavLink
           to="/lager"
           onClick={onClose}
           className={({ isActive }) =>
@@ -62,7 +62,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps): JSX.Element => {
           }
         >
           Lager & Standorte
-        </NavLink>
+        </NavLink> */}
       </nav>
     </aside>
   );
