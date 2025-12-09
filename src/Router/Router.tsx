@@ -6,6 +6,7 @@ import SignIn from "../Pages/SignIn";
 import Dashboard from "../Pages/Dashboard";
 import Produkte from "../Pages/Produkte";
 import Bestellungen from "../Pages/Bestellungen";
+import ErrorPage from "../Pages/ErrorPage";
 // import Lager from "../Pages/Lager";
 
 const Router = () => {
@@ -18,7 +19,7 @@ const Router = () => {
         <Route path="bestellungen" element={<Bestellungen />} />
         {/* <Route path="lager" element={<Lager />} /> */}
       </Route>
-      <Route path="*" element={<Navigate to="/signin" replace />} />
+      <Route path="*" element={<ErrorPage/>} />
     </Routes>
   );
 };
