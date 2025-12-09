@@ -1,22 +1,26 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
+
 import Layout from "./Layout";
+import SignIn from "../Pages/SignIn";
+
 import Dashboard from "../Pages/Dashboard";
 import Produkte from "../Pages/Produkte";
-import Lager from "../Pages/Lager";
 import Bestellungen from "../Pages/Bestellungen";
-
+// import Lager from "../Pages/Lager";
 
 const Router = () => {
   return (
     <Routes>
+      <Route path="/signin" element={<SignIn />} />
       <Route path="/" element={<Layout />}>
         <Route index element={<Dashboard />} />
         <Route path="produkte" element={<Produkte />} />
         <Route path="bestellungen" element={<Bestellungen />} />
-        <Route path="lager" element={<Lager />} />
+        {/* <Route path="lager" element={<Lager />} /> */}
       </Route>
+      <Route path="*" element={<Navigate to="/signin" replace />} />
     </Routes>
-  )
-}
+  );
+};
 
-export default Router
+export default Router;
