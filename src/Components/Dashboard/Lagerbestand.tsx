@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import { AlertCircle, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface LowStockItem {
   id: string;
@@ -49,10 +50,11 @@ const Lagerbestand = (): JSX.Element => {
       </div>
 
       {/* Footer */}
+      <Link to={`/produkte`}>
       <button className="mt-6 w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg flex items-center justify-center gap-2">
         Nachbestellungen verwalten
         <ArrowRight className="w-4 h-4" />
-      </button>
+      </button></Link>
     </div>
   );
 };
