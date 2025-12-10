@@ -2,9 +2,12 @@ import type { JSX } from "react";
 import { TrendingUp } from "lucide-react";
 import { recommendations } from "../../assets/assets";
 import type { Recommendation } from "../../assets/assets";
+import { useLanguageStore } from "../../store/useLanguageStore";
 
-const typeStyles: Record<Recommendation["type"],{ container: string; dot: string }> = 
-{
+const typeStyles: Record<
+  Recommendation["type"],
+  { container: string; dot: string }
+> = {
   success: {
     container: "bg-green-50 border border-green-200",
     dot: "bg-green-500",
@@ -20,18 +23,27 @@ const typeStyles: Record<Recommendation["type"],{ container: string; dot: string
 };
 
 const Handlungsempfehlungen = (): JSX.Element => {
+  const lang = useLanguageStore((state) => state.lang);
+
+  const title =
+    lang === "german"
+      ? "Handlungsempfehlungen"
+      : "Raccomandazioni Operative";
+
+  const subtitle =
+    lang === "german"
+      ? "Aktuelle Empfehlungen zur Optimierung Ihres Geschäfts"
+      : "Raccomandazioni attuali per ottimizzare la tua attività";
+
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-6">
-      
       {/* Header */}
       <div>
         <div className="flex items-center gap-2">
           <TrendingUp className="w-5 h-5 text-green-600" />
-          <h2 className="text-lg font-semibold">Action Recommendations</h2>
+          <h2 className="text-lg font-semibold">{title}</h2>
         </div>
-        <p className="text-gray-500 text-sm mt-1">
-          Current recommendations to optimize your business
-        </p>
+        <p className="text-gray-500 text-sm mt-1">{subtitle}</p>
       </div>
 
       {/* List */}
@@ -44,10 +56,8 @@ const Handlungsempfehlungen = (): JSX.Element => {
               key={rec.id}
               className={`rounded-lg p-4 flex gap-3 ${styles.container}`}
             >
-              {/* Colored dot */}
               <span className={`w-2.5 h-2.5 mt-2 rounded-full ${styles.dot}`} />
 
-              {/* Content */}
               <div>
                 <p className="font-medium text-sm text-gray-900">
                   {rec.title}

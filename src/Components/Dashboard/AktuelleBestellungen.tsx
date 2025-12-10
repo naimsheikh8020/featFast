@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import { assets } from "../../assets/assets";
+import { useLanguageStore } from "../../store/useLanguageStore";
 
 interface Order {
   id: string;
@@ -14,9 +15,6 @@ export const orders: Order[] = [
   { id: "ORD-002", status: "Bezahlt", customer: "Anna Schmidt", product: "Adidas Ultraboost", price: "€179.99" },
   { id: "ORD-003", status: "Kommissioniert", customer: "Thomas Weber", product: "Asics Gel-Kayano", price: "€159.99" },
   { id: "ORD-004", status: "Versandt", customer: "Lisa Müller", product: "New Balance 990", price: "€199.99" },
-  { id: "ORD-005", status: "Bezahlt", customer: "Jonas Becker", product: "Puma Velocity", price: "€129.99" },
-  { id: "ORD-006", status: "Bezahlt", customer: "Jonas Becker", product: "Puma Velocity", price: "€129.99" },
-  { id: "ORD-007", status: "Bezahlt", customer: "Jonas Becker", product: "Puma Velocity", price: "€129.99" },
 ];
 
 const statusStyles = {
@@ -26,6 +24,16 @@ const statusStyles = {
 };
 
 const AktuelleBestellungen = (): JSX.Element => {
+  const lang = useLanguageStore((state) => state.lang);
+
+  const title =
+    lang === "german" ? "Aktuelle Bestellungen" : "Ordini Attuali";
+
+  const subtitle =
+    lang === "german"
+      ? "Die neuesten Bestellungen im Überblick"
+      : "Le ultime ordinazioni in sintesi";
+
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-6 flex flex-col h-auto lg:h-[520px] shadow-sm">
       
@@ -33,21 +41,26 @@ const AktuelleBestellungen = (): JSX.Element => {
       <div className="mb-6">
         <div className="flex items-center gap-2">
           <img src={assets.AddToCart} className="w-5 h-5" />
-          <h2 className="text-lg font-semibold">Aktuelle Bestellungen</h2>
+          <h2 className="text-lg font-semibold">{title}</h2>
         </div>
         <p className="text-gray-500 text-sm mt-1">
-          Die neuesten Bestellungen im Überblick
+          {subtitle}
         </p>
       </div>
 
-      {/* ✅ Scroll area */}
+      {/* Orders */}
       <div className="flex-1 overflow-y-auto scroll-hide pr-2 space-y-4">
-        {orders.map(order => (
-          <div key={order.id} className="flex justify-between p-4 bg-gray-50 rounded-lg">
+        {orders.map((order) => (
+          <div
+            key={order.id}
+            className="flex justify-between p-4 bg-gray-50 rounded-lg"
+          >
             <div className="space-y-1">
               <div className="flex gap-2 items-center">
                 <span className="text-sm font-medium">{order.id}</span>
-                <span className={`px-2 py-0.5 text-xs rounded-full ${statusStyles[order.status]}`}>
+                <span
+                  className={`px-2 py-0.5 text-xs rounded-full ${statusStyles[order.status]}`}
+                >
                   {order.status}
                 </span>
               </div>
