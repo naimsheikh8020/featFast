@@ -39,13 +39,7 @@ export const dashboardStats: DashboardStat[] = [
     subText: "davon 289 aktiv",
     icon: assets.Product,
   },
-  {
-    id: "credits",
-    title: "Credits",
-    value: 1247,
-    subText: "verfügbar",
-    icon: assets.Credits,
-  },
+ 
 ];
 
 export type RecommendationType = "success" | "warning" | "neutral";

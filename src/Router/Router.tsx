@@ -10,6 +10,7 @@ import Bestellungen from "../Pages/Bestellungen";
 import ErrorPage from "../Pages/ErrorPage";
 import type { JSX } from "react";
 import Lager from "../Pages/Lager";
+import Revenue from "../Pages/Revenue";
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const access = useAuthStore((s) => s.access);
@@ -39,6 +40,7 @@ const Router = () => {
         <Route path="produkte" element={<Produkte />} />
         <Route path="bestellungen" element={<Bestellungen />} />
         <Route path="lager" element={<Lager/>}/>
+        <Route path="Einnahmen" element={<Revenue/>}/>
       </Route>
 
       <Route path="*" element={<ErrorPage />} />
