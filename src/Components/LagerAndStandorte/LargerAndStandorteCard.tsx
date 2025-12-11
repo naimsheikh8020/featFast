@@ -40,7 +40,7 @@ const LagerAndStandorteCard = ({
       <p className="text-sm text-gray-500 mt-1">{address}</p>
 
       {/* Total Stock Box */}
-      <div className="mt-4 bg-gray-50 border rounded-lg px-4 py-3 flex items-center justify-between">
+      <div className="mt-4 bg-gray-50 border border-gray-300 rounded-lg px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2 text-gray-600">
           <Package size={18} />
           <span className="text-sm">

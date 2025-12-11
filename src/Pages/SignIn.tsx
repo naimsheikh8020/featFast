@@ -108,7 +108,7 @@ const SignIn = () => {
         </form>
 
         <p className="text-xs text-gray-400 text-center mt-6">
-          © {new Date().getFullYear()} Your Company.
+          © {new Date().getFullYear()} FeetFirst.
         </p>
       </div>
     </div>

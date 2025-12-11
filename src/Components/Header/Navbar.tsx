@@ -1,4 +1,5 @@
 import { Columns2, LogOut } from "lucide-react";
+import { useAuthStore } from "../../store/auth";
 
 interface NavbarProps {
   onToggleSidebar: () => void;
@@ -17,7 +18,16 @@ const Navbar = ({ onToggleSidebar }: NavbarProps)=> {
       <div className="flex items-center gap-8">
         {/* <Bell />
         <UserPen /> */}
-        <LogOut/>
+        <button
+  onClick={() => {
+    useAuthStore.getState().logout();
+    window.location.href = "/signin";  // Force redirect after logout
+  }}
+  className="p-2 hover:bg-gray-100 rounded-md"
+>
+  <LogOut />
+</button>
+
       </div>
     </header>
   );
