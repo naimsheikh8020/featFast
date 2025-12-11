@@ -2,11 +2,11 @@ import { BrowserRouter } from "react-router-dom";
 import Router from "./Router/Router";
 
 const App = () => {
-   return (
+  return (
     <BrowserRouter>
       <Router />
     </BrowserRouter>
   );
-}
+};
 
-export default App
+export default App;

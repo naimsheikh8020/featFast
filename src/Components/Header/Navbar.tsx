@@ -1,4 +1,4 @@
-import { Columns2, Bell, UserPen } from "lucide-react";
+import { Columns2 } from "lucide-react";
 
 interface NavbarProps {
   onToggleSidebar: () => void;
@@ -15,8 +15,8 @@ const Navbar = ({ onToggleSidebar }: NavbarProps)=> {
       </div>
 
       <div className="flex items-center gap-8">
-        <Bell />
-        <UserPen />
+        {/* <Bell />
+        <UserPen /> */}
       </div>
     </header>
   );
