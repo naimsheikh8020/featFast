@@ -1,21 +1,71 @@
-import { assets } from "../assets/assets"
-import BestellungenCard from "../Components/Bestellungen/BestellungenCard"
-import BestellungenTable from "../Components/Bestellungen/BestellungeTable"
-import Heading from "../Components/Heading/Heading"
+import { assets } from "../assets/assets";
+import BestellungenCard from "../Components/Bestellungen/BestellungenCard";
+import BestellungenTable from "../Components/Bestellungen/BestellungeTable";
+import Heading from "../Components/Heading/Heading";
+import { useLanguageStore } from "../store/useLanguageStore";
+import { useOrdersInfo } from "../hooks/useOrdersInfo";
 
 const Bestellungen = () => {
+  const lang = useLanguageStore((state) => state.lang);
+  const { data, isLoading, isError } = useOrdersInfo();
+
+  const headingTitle =
+    lang === "german" ? "Bestellungen" : "Ordini";
+
+  const headingText =
+    lang === "german"
+      ? "Verwalten Sie alle Bestellungen und den Versand"
+      : "Gestisci tutti gli ordini e le spedizioni";
+
+  const cardTitles = {
+    new: lang === "german" ? "Neue Bestellungen" : "Nuovi ordini",
+    packaging:
+      lang === "german"
+        ? "Zu kommissionieren"
+        : "Da preparare",
+    shipping:
+      lang === "german"
+        ? "Versendet (heute)"
+        : "Spediti (oggi)",
+  };
+
+  if (isLoading) {
+    return <div className="p-6">Loading orders…</div>;
+  }
+
+  if (isError || !data) {
+    return (
+      <div className="p-6 text-red-600">
+        Failed to load order statistics
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
-      <Heading heading="BestellungenCard" text="Verwalten Sie alle Bestellungen und den Versand"/>
+      <Heading heading={headingTitle} text={headingText} />
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <BestellungenCard title="Neue Bestellungen" productNumber={8} img={assets.Check}/>
-        <BestellungenCard title="Zu kommissionieren" productNumber={3} img={assets.Product1}/>
-        <BestellungenCard title="Versendet (heute)" productNumber={12} img={assets.Car}/>
+        <BestellungenCard
+          title={cardTitles.new}
+          productNumber={data.new}
+          img={assets.Check}
+        />
+        <BestellungenCard
+          title={cardTitles.packaging}
+          productNumber={data.packaging}
+          img={assets.Product1}
+        />
+        <BestellungenCard
+          title={cardTitles.shipping}
+          productNumber={data.shipping}
+          img={assets.Car}
+        />
       </div>
-      <BestellungenTable/>
 
+      <BestellungenTable />
     </div>
-  )
-}
+  );
+};
 
-export default Bestellungen
+export default Bestellungen;
