@@ -235,3 +235,22 @@ const ProduktFormModal = ({ onClose }: Props) => {
 };
 
 export default ProduktFormModal;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

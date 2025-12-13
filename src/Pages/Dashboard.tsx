@@ -1,21 +1,122 @@
-import { type JSX } from "react";
+import type { JSX } from "react";
 
-import DashboardCard from "../Components/Dashboard/DashboardCard";
 import Heading from "../Components/Heading/Heading";
-
-import { dashboardStats } from "../assets/assets";
-
+import DashboardCard from "../Components/Dashboard/DashboardCard";
 import AktuelleBestellungen from "../Components/Dashboard/AktuelleBestellungen";
 import Lagerbestand from "../Components/Dashboard/Lagerbestand";
 import Handlungsempfehlungen from "../Components/Dashboard/Handlungsempfehlungen";
 
 import { useLanguageStore } from "../store/useLanguageStore";
+import { useDashboard } from "../hooks/useDashboard";
+
+import { assets } from "../assets/assets";
+import { useAuthStore } from "../store/auth";
 
 const Dashboard = (): JSX.Element => {
   const lang = useLanguageStore((state) => state.lang);
+  const hydrated = useAuthStore((state) => state.hydrated);
+
+  const { data, isLoading, isError } = useDashboard();
+
+  /* -------------------- Guards -------------------- */
+
+  if (!hydrated) {
+    return <div className="p-6">Initializing...</div>;
+  }
+
+  if (isLoading) {
+    return <div className="p-6">Loading dashboard...</div>;
+  }
+
+  if (isError || !data) {
+    return (
+      <div className="p-6 text-red-600">
+        Failed to load dashboard data
+      </div>
+    );
+  }
+
+  /* -------------------- Language -------------------- */
+
+  const cardTitles = {
+    revenue: lang === "german" ? "Umsatz (Monat)" : "Ricavi (Mensili)",
+    orders: lang === "german" ? "Bestellungen" : "Ordini",
+    products: lang === "german" ? "Produkte" : "Prodotti",
+  };
+
+  /* -------------------- Dashboard Cards -------------------- */
+
+  const stats = [
+    {
+      id: "revenue",
+      title: cardTitles.revenue,
+      value: `€${data.monthly_sales.current_month_sales}`,
+      subText: `${data.monthly_sales.percentage_change}% ${
+        lang === "german" ? "vs. letzter Monat" : "vs. mese scorso"
+      }`,
+      icon: assets.Euro,
+      highlight: data.monthly_sales.percentage_change > 0,
+    },
+    {
+      id: "orders",
+      title: cardTitles.orders,
+      value: data.weekly_orders.current_week_orders,
+      subText: `${data.weekly_orders.percentage_change}% ${
+        lang === "german" ? "diese Woche" : "questa settimana"
+      }`,
+      icon: assets.AddToCart,
+      highlight: data.weekly_orders.percentage_change > 0,
+    },
+    {
+      id: "products",
+      title: cardTitles.products,
+      value: data.partner_products.total_products,
+      subText: `${
+        lang === "german" ? "davon" : "di cui"
+      } ${data.partner_products.active_products} ${
+        lang === "german" ? "aktiv" : "attivi"
+      }`,
+      icon: assets.Product,
+      highlight: false,
+    },
+  ];
+
+  /* -------------------- Alerts Mapping -------------------- */
+
+  const recommendations = [
+    ...data.alerts.best_selling.map((item) => ({
+      id: `best-${item.partner_product_id}`,
+      type: "success" as const,
+      title: item.product_name,
+      description: item.message,
+    })),
+
+    ...data.alerts.inactive_product.map((item, index) => ({
+      id: `inactive-${index}`,
+      type: "warning" as const,
+      title:
+        lang === "german"
+          ? "Inaktives Produkt"
+          : "Prodotto inattivo",
+      description: item.message ?? "",
+    })),
+
+    ...data.alerts.seasonal_marketing.map((item, index) => ({
+      id: `seasonal-${index}`,
+      type: "neutral" as const,
+      title:
+        lang === "german"
+          ? "Saisonale Empfehlung"
+          : "Raccomandazione stagionale",
+      description: item.message ?? "",
+    })),
+  ];
+
+ 
 
   return (
     <div className="space-y-8">
+      {/* Page Heading */}
       <Heading
         heading={lang === "german" ? "Dashboard" : "Cruscotto"}
         text={
@@ -27,26 +128,26 @@ const Dashboard = (): JSX.Element => {
 
       {/* Statistic Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {dashboardStats.map((stat) => (
+        {stats.map((stat) => (
           <DashboardCard
             key={stat.id}
             title={stat.title}
             value={stat.value}
             subText={stat.subText}
             icon={stat.icon}
-            highlight={stat.subText?.startsWith("+") ?? false}
+            highlight={stat.highlight}
           />
         ))}
       </div>
 
       {/* Middle Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-        <AktuelleBestellungen />
-        <Lagerbestand />
+        <AktuelleBestellungen orders={data.recent_orders} />
+        <Lagerbestand items={data.low_stock_products} />
       </div>
 
       {/* Bottom Section */}
-      <Handlungsempfehlungen />
+      <Handlungsempfehlungen items={recommendations} />
     </div>
   );
 };

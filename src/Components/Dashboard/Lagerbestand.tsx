@@ -3,21 +3,19 @@ import { AlertCircle, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguageStore } from "../../store/useLanguageStore";
 
-interface LowStockItem {
-  id: string;
-  name: string;
-  size: string;
-  branch: string;
-  quantity: number;
+interface LowStockProduct {
+  partner_product_id: number;
+  product_id: number;
+  product_name: string;
+  brand: string;
+  stock_quantity: number;
 }
 
-const lowStockItems: LowStockItem[] = [
-  { id: "1", name: "Nike Air Max 270", size: "EU 42", branch: "Hauptfiliale", quantity: 2 },
-  { id: "2", name: "Adidas Ultraboost 22", size: "EU 43", branch: "Hauptfiliale", quantity: 1 },
-  { id: "3", name: "Asics Gel-Kayano 29", size: "EU 41", branch: "Filiale Nord", quantity: 3 },
-];
+interface Props {
+  items: LowStockProduct[];
+}
 
-const Lagerbestand = (): JSX.Element => {
+const Lagerbestand = ({ items }: Props): JSX.Element => {
   const lang = useLanguageStore((state) => state.lang);
 
   const title =
@@ -29,8 +27,6 @@ const Lagerbestand = (): JSX.Element => {
     lang === "german"
       ? "Produkte, die nachbestellt werden sollten"
       : "Prodotti che devono essere riordinati";
-
-  const sizeLabel = lang === "german" ? "Größe" : "Taglia";
 
   const unitLabel = lang === "german" ? "Stk" : "pz";
 
@@ -50,28 +46,34 @@ const Lagerbestand = (): JSX.Element => {
         <p className="text-gray-500 text-sm mt-1">{subtitle}</p>
       </div>
 
-      {/* Scroll area */}
-      <div className="flex-1 overflow-y-auto scroll-hide pr-2 space-y-4">
-        {lowStockItems.map((item) => (
-          <div
-            key={item.id}
-            className="bg-orange-50 border border-orange-200 rounded-lg p-4 flex justify-between"
-          >
-            <div>
-              <p className="text-sm font-medium">{item.name}</p>
-              <p className="text-xs text-gray-600">
-                {sizeLabel}: {item.size} • {item.branch}
-              </p>
+      {/* List */}
+      <div className="flex-1 overflow-y-auto pr-2 space-y-4">
+        {items.length === 0 ? (
+          <p className="text-sm text-gray-500">
+            {lang === "german"
+              ? "Keine Produkte mit niedrigem Lagerbestand"
+              : "Nessun prodotto con scorte basse"}
+          </p>
+        ) : (
+          items.map((item) => (
+            <div
+              key={item.partner_product_id}
+              className="bg-orange-50 border border-orange-200 rounded-lg p-4 flex justify-between"
+            >
+              <div>
+                <p className="text-sm font-medium">{item.product_name}</p>
+                <p className="text-xs text-gray-600">{item.brand}</p>
+              </div>
+              <span className="text-xs font-medium px-3 py-1 border border-orange-300 text-orange-600 rounded-full bg-white">
+                {item.stock_quantity} {unitLabel}
+              </span>
             </div>
-            <span className="text-xs font-medium px-3 py-1 border border-orange-300 text-orange-600 rounded-full bg-white">
-              {item.quantity} {unitLabel}
-            </span>
-          </div>
-        ))}
+          ))
+        )}
       </div>
 
       {/* Footer */}
-      <Link to={`/produkte`}>
+      <Link to="/produkte">
         <button className="mt-6 w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg flex items-center justify-center gap-2">
           {buttonText}
           <ArrowRight className="w-4 h-4" />

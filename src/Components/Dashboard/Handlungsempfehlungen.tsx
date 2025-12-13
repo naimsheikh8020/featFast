@@ -1,11 +1,22 @@
 import type { JSX } from "react";
 import { TrendingUp } from "lucide-react";
-import { recommendations } from "../../assets/assets";
-import type { Recommendation } from "../../assets/assets";
 import { useLanguageStore } from "../../store/useLanguageStore";
 
+type RecommendationType = "success" | "warning" | "neutral";
+
+interface RecommendationItem {
+  id: string;
+  type: RecommendationType;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  items: RecommendationItem[];
+}
+
 const typeStyles: Record<
-  Recommendation["type"],
+  RecommendationType,
   { container: string; dot: string }
 > = {
   success: {
@@ -22,7 +33,7 @@ const typeStyles: Record<
   },
 };
 
-const Handlungsempfehlungen = (): JSX.Element => {
+const Handlungsempfehlungen = ({ items }: Props): JSX.Element => {
   const lang = useLanguageStore((state) => state.lang);
 
   const title =
@@ -48,27 +59,37 @@ const Handlungsempfehlungen = (): JSX.Element => {
 
       {/* List */}
       <div className="space-y-4">
-        {recommendations.map((rec) => {
-          const styles = typeStyles[rec.type];
+        {items.length === 0 ? (
+          <p className="text-sm text-gray-500">
+            {lang === "german"
+              ? "Keine aktuellen Empfehlungen"
+              : "Nessuna raccomandazione attuale"}
+          </p>
+        ) : (
+          items.map((rec) => {
+            const styles = typeStyles[rec.type];
 
-          return (
-            <div
-              key={rec.id}
-              className={`rounded-lg p-4 flex gap-3 ${styles.container}`}
-            >
-              <span className={`w-2.5 h-2.5 mt-2 rounded-full ${styles.dot}`} />
+            return (
+              <div
+                key={rec.id}
+                className={`rounded-lg p-4 flex gap-3 ${styles.container}`}
+              >
+                <span
+                  className={`w-2.5 h-2.5 mt-2 rounded-full ${styles.dot}`}
+                />
 
-              <div>
-                <p className="font-medium text-sm text-gray-900">
-                  {rec.title}
-                </p>
-                <p className="text-sm text-gray-600 mt-1">
-                  {rec.description}
-                </p>
+                <div>
+                  <p className="font-medium text-sm text-gray-900">
+                    {rec.title}
+                  </p>
+                  <p className="text-sm text-gray-600 mt-1">
+                    {rec.description}
+                  </p>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })
+        )}
       </div>
     </div>
   );
