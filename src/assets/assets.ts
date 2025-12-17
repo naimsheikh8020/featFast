@@ -5,6 +5,7 @@ import AddToCart from "./Add_to_cart.svg";
 import Car from "./Car.svg"
 import Check from "./Check.svg"
 import Product1 from "./Product1.svg"
+import Currency from "./Currency.svg"
 import type { DashboardStat } from "../types/dashboard";
 
 export const assets = {
@@ -14,7 +15,8 @@ export const assets = {
   AddToCart,
   Car,
   Check,
-  Product1
+  Product1,
+  Currency
 } as const;
 
 export const dashboardStats: DashboardStat[] = [
