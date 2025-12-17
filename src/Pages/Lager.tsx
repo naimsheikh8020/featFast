@@ -4,15 +4,21 @@ import LagerAndStandorteCard from "../Components/LagerAndStandorte/LargerAndStan
 import CreateWarehouseModal from "../Components/LagerAndStandorte/CreateWarehouseModal";
 import { useLanguageStore } from "../store/useLanguageStore";
 import { useWarehouses } from "../hooks/useWarehouses";
+import { useCreateWarehouse } from "../hooks/useCreateWarehouse";
 
 const Lager = () => {
   const lang = useLanguageStore((state) => state.lang);
   const { data: warehouses = [], isLoading } = useWarehouses();
+  const { mutate, isPending } = useCreateWarehouse();
+
   const [open, setOpen] = useState(false);
 
   const handleCreate = (data: { name: string; address: string }) => {
-    console.log("NEW WAREHOUSE", data);
-    // later: mutation -> backend
+    mutate(data, {
+      onSuccess: () => {
+        setOpen(false);
+      },
+    });
   };
 
   if (isLoading) return <div>Loading...</div>;
@@ -49,6 +55,7 @@ const Lager = () => {
         isOpen={open}
         onClose={() => setOpen(false)}
         onSubmit={handleCreate}
+        isLoading={isPending}
       />
     </div>
   );
