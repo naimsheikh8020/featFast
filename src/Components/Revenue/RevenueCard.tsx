@@ -10,7 +10,7 @@ type LabelKey =
 
 interface Props {
   labelKey: LabelKey;
-  value: string;
+  value: number;
   subText?: string;
 }
 
@@ -36,8 +36,16 @@ const RevenueCard = ({ labelKey, value, subText }: Props) => {
       lang === "german" ? "Reservebetrag" : "Importo di riserva",
   };
 
+  const formattedValue = new Intl.NumberFormat(
+    lang === "german" ? "de-DE" : "it-IT",
+    {
+      style: "currency",
+      currency: "EUR",
+    }
+  ).format(value);
+
   return (
-    <div className="w-full rounded-2xl border border-gray-200 bg-white p-5">
+    <div className="w-full rounded-2xl border border-gray-200 bg-white p-4">
       <div className="w-10 h-10 flex items-center justify-center rounded-full bg-green-100 mb-4">
         <img
           src={assets.Currency}
@@ -51,7 +59,7 @@ const RevenueCard = ({ labelKey, value, subText }: Props) => {
       </p>
 
       <h3 className="text-xl font-semibold text-gray-900">
-        {value}
+        {formattedValue}
       </h3>
 
       <p className="text-sm text-gray-400 mt-2">
