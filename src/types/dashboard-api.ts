@@ -26,6 +26,7 @@ export interface DashboardResponse {
     status: string;
   }[];
   alerts: {
+    best_selling_low_stock: any;
     best_selling: {
       partner_product_id: number;
       product_id: number;

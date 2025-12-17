@@ -84,14 +84,14 @@ const Dashboard = (): JSX.Element => {
   /* -------------------- Alerts Mapping -------------------- */
 
   const recommendations = [
-    ...data.alerts.best_selling.map((item) => ({
+    ...data.best_selling_low_stock.map((item) => ({
       id: `best-${item.partner_product_id}`,
       type: "success" as const,
       title: item.product_name,
       description: item.message,
     })),
 
-    ...data.alerts.inactive_product.map((item, index) => ({
+    ...data.inactive_product.map((item, index) => ({
       id: `inactive-${index}`,
       type: "warning" as const,
       title:
@@ -101,7 +101,7 @@ const Dashboard = (): JSX.Element => {
       description: item.message ?? "",
     })),
 
-    ...data.alerts.seasonal_marketing.map((item, index) => ({
+    ...data.seasonal_marketing.map((item, index) => ({
       id: `seasonal-${index}`,
       type: "neutral" as const,
       title:
