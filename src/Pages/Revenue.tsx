@@ -14,11 +14,7 @@ const Revenue = () => {
   }
 
   if (isError || !data) {
-    return (
-      <div className="p-6 text-red-600">
-        Failed to load finance data
-      </div>
-    );
+    return <div className="p-6 text-red-600">Failed to load finance data</div>;
   }
 
   return (
@@ -29,10 +25,7 @@ const Revenue = () => {
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <RevenueCard
-          labelKey="currentBalance"
-          value={data.current_balance}
-        />
+        <RevenueCard labelKey="currentBalance" value={data.current_balance} />
 
         <RevenueCard
           labelKey="totalRevenue"
@@ -44,20 +37,11 @@ const Revenue = () => {
           }
         />
 
-        <RevenueCard
-          labelKey="nextPayout"
-          value={data.next_payout}
-        />
+        <RevenueCard labelKey="nextPayout" value={data.next_payout} />
 
-        <RevenueCard
-          labelKey="recentPayout"
-          value={data.last_payout}
-        />
+        <RevenueCard labelKey="recentPayout" value={data.last_payout} />
 
-        <RevenueCard
-          labelKey="reserveAmount"
-          value={data.reserved_amount}
-        />
+        <RevenueCard labelKey="reserveAmount" value={data.reserved_amount} />
       </div>
 
       {/* Pass API data instead of hardcoding */}

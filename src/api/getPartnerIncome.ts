@@ -1,7 +1,6 @@
-// src/api/getPartnerIncome.ts
 import { api } from "../lib/axios";
 
-const LIMIT = 10;
+const LIMIT = 5;
 
 export const getPartnerIncome = async (page: number) => {
   const res = await api.get(

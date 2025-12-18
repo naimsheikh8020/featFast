@@ -10,7 +10,7 @@ const Transaction = () => {
   const { data, isLoading, isError } = useQuery({
     queryKey: ["partnerIncome", currentPage],
     queryFn: () => getPartnerIncome(currentPage),
-    placeholderData: (previousData) => previousData,
+    keepPreviousData: true, 
   });
 
   const transactions = data?.results ?? [];
@@ -30,12 +30,14 @@ const Transaction = () => {
     error: lang === "german" ? "Fehler beim Laden" : "Errore nel caricamento",
   };
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString(lang === "german" ? "de-DE" : "it-IT");
-  };
+  const formatDate = (dateString: string) =>
+    new Date(dateString).toLocaleDateString(
+      lang === "german" ? "de-DE" : "it-IT"
+    );
 
-  if (isLoading) {
+  /* ---------------- LOADING ---------------- */
+
+  if (isLoading && !data) {
     return (
       <div className="bg-white rounded-xl border border-gray-200">
         <div className="flex items-center py-6 pl-4 border-b border-gray-200">
@@ -45,6 +47,8 @@ const Transaction = () => {
       </div>
     );
   }
+
+  /* ---------------- ERROR ---------------- */
 
   if (isError || !data) {
     return (
@@ -80,8 +84,8 @@ const Transaction = () => {
           </thead>
 
           <tbody className="divide-y divide-gray-200">
-            {transactions.map((tx: any) => (
-              <tr key={tx.tnx_id}>
+            {transactions.map((tx: any, index: number) => (
+              <tr key={`${tx.tnx_id}-${index}`}>
                 <td className="px-4 py-3">{formatDate(tx.date)}</td>
                 <td className="px-4 py-3 font-medium">{tx.tnx_id}</td>
                 <td className="px-4 py-3">
@@ -109,9 +113,9 @@ const Transaction = () => {
 
       {/* CARDS — sm + md */}
       <div className="lg:hidden p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-        {transactions.map((tx: any) => (
+        {transactions.map((tx: any, index: number) => (
           <div
-            key={tx.tnx_id}
+            key={`${tx.tnx_id}-${index}`}
             className="border border-gray-200 rounded-lg p-4 space-y-2"
           >
             <div className="flex justify-between text-xs">
