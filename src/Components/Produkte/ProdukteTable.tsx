@@ -56,13 +56,12 @@ const mapApiProductToProduct = (p: ApiProduct): Product => ({
   price: Number(p.price),
   stock: p.stock_quantity,
   shop: [
-    ...(p.online ? ["online"] : []),
-    ...(p.local ? ["local"] : []),
-  ],
+    ...(p.online ? (["online"] as const) : []),
+    ...(p.local ? (["local"] as const) : []),
+  ] as ("online" | "local")[],
   isActive: p.is_active,
 });
 
-/* ---------------- COMPONENT ---------------- */
 
 const ProdukteTable = () => {
   const queryClient = useQueryClient();
@@ -71,7 +70,6 @@ const ProdukteTable = () => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
 
-  /* -------- SEARCH -------- */
 
   const normalizedSearch = search.trim().toLowerCase();
   const debouncedSearch = useDebounce(normalizedSearch);
@@ -81,7 +79,6 @@ const ProdukteTable = () => {
     setPage(1);
   }, [debouncedSearch]);
 
-  /* -------- QUERY KEY -------- */
 
   const queryKey = useMemo(
     () =>
@@ -90,8 +87,6 @@ const ProdukteTable = () => {
         : ["products", "list", page],
     [isSearchActive, debouncedSearch, page]
   );
-
-  /* -------- FETCH -------- */
 
   const { data } = useQuery({
     queryKey,
@@ -105,11 +100,10 @@ const ProdukteTable = () => {
       });
       return res.data;
     },
-    keepPreviousData: true,
   });
 
   const products: Product[] =
-    data?.results?.map(mapApiProductToProduct) ?? [];
+    (data?.results?.map(mapApiProductToProduct) ?? []) as Product[];
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -121,7 +115,7 @@ const ProdukteTable = () => {
               Produktübersicht
             </h1>
             <p className="text-sm text-gray-500">
-              {data?.count ?? 0} Produkte insgesamt
+              {(data as any)?.count ?? 0} Produkte insgesamt
             </p>
           </div>
 
@@ -268,7 +262,7 @@ const ProdukteTable = () => {
         <div className="flex justify-between items-center mt-6">
           <button
             onClick={() => setPage((p) => Math.max(p - 1, 1))}
-            disabled={!data?.previous}
+            disabled={!(data as any)?.previous}
             className="px-4 py-2 rounded-lg border border-gray-200 text-sm hover:bg-gray-100 disabled:opacity-40"
           >
             ← Previous
@@ -280,7 +274,7 @@ const ProdukteTable = () => {
 
           <button
             onClick={() => setPage((p) => p + 1)}
-            disabled={!data?.next}
+            disabled={!(data as any)?.next}
             className="px-4 py-2 rounded-lg border border-gray-200 text-sm hover:bg-gray-100 disabled:opacity-40"
           >
             Next →

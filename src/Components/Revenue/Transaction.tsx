@@ -10,10 +10,9 @@ const Transaction = () => {
   const { data, isLoading, isError } = useQuery({
     queryKey: ["partnerIncome", currentPage],
     queryFn: () => getPartnerIncome(currentPage),
-    keepPreviousData: true, 
   });
 
-  const transactions = data?.results ?? [];
+  const transactions = (data as any)?.results ?? [];
 
   const t = {
     title: lang === "german" ? "Transaktionsübersicht" : "Panoramica transazioni",
@@ -154,10 +153,10 @@ const Transaction = () => {
       {/* PAGINATION — API DRIVEN */}
       <div className="flex items-center justify-between p-4 border-t border-gray-200">
         <button
-          disabled={!data.previous}
+          disabled={!(data as any)?.previous}
           onClick={() => setCurrentPage((p) => p - 1)}
           className={`px-4 py-2 text-sm rounded border ${
-            !data.previous
+            !(data as any)?.previous
               ? "text-gray-400 border-gray-200 cursor-not-allowed"
               : "text-gray-700 border-gray-300 hover:bg-gray-100"
           }`}
@@ -166,10 +165,10 @@ const Transaction = () => {
         </button>
 
         <button
-          disabled={!data.next}
+          disabled={!(data as any)?.next}
           onClick={() => setCurrentPage((p) => p + 1)}
           className={`px-4 py-2 text-sm rounded border ${
-            !data.next
+            !(data as any)?.next
               ? "text-gray-400 border-gray-200 cursor-not-allowed"
               : "text-gray-700 border-gray-300 hover:bg-gray-100"
           }`}

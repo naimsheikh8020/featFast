@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../../lib/axios";
+import { useQueryClient } from "@tanstack/react-query";
 
 /* -------------------- Types -------------------- */
 
@@ -37,6 +38,8 @@ const requiredStar = <span className="text-red-500 ml-0.5">*</span>;
 /* -------------------- Component -------------------- */
 
 const ProduktFormModal = ({ onClose }: Props) => {
+  const queryClient = useQueryClient();
+  
   /* UI */
   const [visible, setVisible] = useState(true);
 
@@ -133,7 +136,6 @@ const ProduktFormModal = ({ onClose }: Props) => {
     fetchProducts();
   }, [search]);
 
-  /* -------------------- API: warehouses -------------------- */
 
   useEffect(() => {
     const fetchWarehouses = async () => {
@@ -146,7 +148,6 @@ const ProduktFormModal = ({ onClose }: Props) => {
     fetchWarehouses();
   }, []);
 
-  /* -------------------- Keyboard navigation -------------------- */
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -173,7 +174,6 @@ const ProduktFormModal = ({ onClose }: Props) => {
     return () => window.removeEventListener("keydown", handleKey);
   }, [search, products, activeIndex]);
 
-  /* -------------------- Handlers -------------------- */
 
   const handleSelectProduct = (product: ApiProduct) => {
     setSelectedProduct(product);
@@ -201,7 +201,6 @@ const ProduktFormModal = ({ onClose }: Props) => {
     Number(price) >= 0 &&
     location !== "";
 
-  /* -------------------- SUBMIT -------------------- */
 
   const handleSubmit = async () => {
     if (!isFormValid || !selectedProduct) return;
@@ -231,13 +230,13 @@ const ProduktFormModal = ({ onClose }: Props) => {
         `/api/products/partner/${selectedProduct.id}/add/`,
         payload
       );
+      queryClient.invalidateQueries({ queryKey: ["products"] });
       closeWithAnimation();
     } catch (err) {
       console.error("Product add failed", err);
     }
   };
 
-  /* -------------------- Render -------------------- */
 
   return (
     <div

@@ -7,7 +7,6 @@ export type StatusSlug =
 
   
 export type Order = {
-  raw(raw: any): void;
   id: string;
   date: string;
   customer: string;
@@ -15,4 +14,5 @@ export type Order = {
   price: string;
   status: StatusSlug;
   tracking: string;
+  raw: any;
 };

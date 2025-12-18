@@ -41,7 +41,7 @@ const StatusToggle = ({ productId, checked, onSuccess }: StatusToggleProps) => {
           rounded-full
           peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-200
           after:content-['']
-          after:absolute after:top-[2px] after:left-[2px]
+          after:absolute after:top-0.5 after:left-0.5
           after:w-4 after:h-4 after:bg-white after:rounded-full after:transition-all
           peer-checked:bg-green-600
           peer-checked:after:translate-x-4
