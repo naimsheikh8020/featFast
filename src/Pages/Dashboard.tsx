@@ -8,6 +8,7 @@ import Handlungsempfehlungen from "../Components/Dashboard/Handlungsempfehlungen
 
 import { useLanguageStore } from "../store/useLanguageStore";
 import { useDashboard } from "../hooks/useDashboard";
+import { AlertTriangle } from "lucide-react";
 
 import { assets } from "../assets/assets";
 import { useAuthStore } from "../store/auth";
@@ -34,13 +35,22 @@ const Dashboard = (): JSX.Element => {
 }
 
 
-  if (isError || !data) {
-    return (
-      <div className="p-6 text-red-600">
-        Failed to load dashboard data
+ if (isError || !data) {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center px-4">
+      <div className="flex flex-col items-center text-center max-w-sm">
+        <AlertTriangle className="w-8 h-8 text-gray-400" />
+        <p className="mt-3 text-lg font-medium text-orange-400">
+          Unable to load data
+        </p>
+        <p className="mt-1 text-sm text-gray-500">
+          Please refresh the page or try again later.
+        </p>
       </div>
-    );
-  }
+    </div>
+  );
+}
+
 
   /* -------------------- Language -------------------- */
 
