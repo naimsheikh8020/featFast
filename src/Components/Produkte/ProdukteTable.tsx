@@ -33,7 +33,7 @@ export type Product = {
 
 const ITEMS_PER_PAGE = 5;
 
-/* ---------------- DEBOUNCE HOOK ---------------- */
+/* ---------------- DEBOUNCE ---------------- */
 
 function useDebounce<T>(value: T, delay = 400) {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -71,18 +71,18 @@ const ProdukteTable = () => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
 
-  /* -------- SEARCH STATE -------- */
+  /* -------- SEARCH -------- */
 
   const normalizedSearch = search.trim().toLowerCase();
-  const debouncedSearch = useDebounce(normalizedSearch, 400);
+  const debouncedSearch = useDebounce(normalizedSearch);
   const isSearchActive = debouncedSearch.length >= 2;
 
-  /* -------- RESET PAGE ON SEARCH CHANGE -------- */
   useEffect(() => {
     setPage(1);
   }, [debouncedSearch]);
 
   /* -------- QUERY KEY -------- */
+
   const queryKey = useMemo(
     () =>
       isSearchActive
@@ -91,26 +91,25 @@ const ProdukteTable = () => {
     [isSearchActive, debouncedSearch, page]
   );
 
-  /* -------- FETCH (NO LOADING UI) -------- */
+  /* -------- FETCH -------- */
+
   const { data } = useQuery({
     queryKey,
     queryFn: async () => {
       const res = await api.get("/api/products/partner/", {
         params: {
           page,
+          limit: ITEMS_PER_PAGE,
           ...(isSearchActive && { search: debouncedSearch }),
         },
       });
       return res.data;
     },
     keepPreviousData: true,
-    staleTime: 30_000, // optional: reduces refetch noise
   });
 
   const products: Product[] =
     data?.results?.map(mapApiProductToProduct) ?? [];
-
-  const totalPages = Math.ceil((data?.count ?? 0) / ITEMS_PER_PAGE);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -265,23 +264,23 @@ const ProdukteTable = () => {
           </table>
         </div>
 
-        {/* PAGINATION */}
+        {/* ---------------- PAGINATION (FIXED) ---------------- */}
         <div className="flex justify-between items-center mt-6">
           <button
             onClick={() => setPage((p) => Math.max(p - 1, 1))}
-            disabled={page === 1}
+            disabled={!data?.previous}
             className="px-4 py-2 rounded-lg border border-gray-200 text-sm hover:bg-gray-100 disabled:opacity-40"
           >
             ← Previous
           </button>
 
           <span className="text-sm text-gray-600">
-            Page {page} of {totalPages || 1}
+            Page {page}
           </span>
 
           <button
-            onClick={() => setPage((p) => Math.min(p + 1, totalPages))}
-            disabled={page === totalPages || totalPages === 0}
+            onClick={() => setPage((p) => p + 1)}
+            disabled={!data?.next}
             className="px-4 py-2 rounded-lg border border-gray-200 text-sm hover:bg-gray-100 disabled:opacity-40"
           >
             Next →

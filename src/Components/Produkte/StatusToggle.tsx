@@ -17,8 +17,7 @@ const StatusToggle = ({ productId, checked, onSuccess }: StatusToggleProps) => {
       await api.patch(`/api/products/partner/${productId}/update/`, {
         is_active: newStatus,
       });
-      
-      // Call onSuccess to trigger cache invalidation
+    
       onSuccess?.();
     } catch (error) {
       console.error("Failed to update product status:", error);
