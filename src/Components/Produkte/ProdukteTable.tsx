@@ -5,6 +5,7 @@ import StatusToggle from "./StatusToggle";
 import ChannelBadge from "./ChannelBadge";
 import EditProductModal from "./EditProductModal";
 import { Ellipsis } from "lucide-react";
+import Loader from "../Loader";
 
 /* ---------------- TYPES ---------------- */
 
@@ -33,7 +34,7 @@ export type Product = {
 
 const ITEMS_PER_PAGE = 5;
 
-/* ---------------- MAPPER (CRITICAL FIX) ---------------- */
+/* ---------------- MAPPER ---------------- */
 
 const mapApiProductToProduct = (p: ApiProduct): Product => ({
   id: p.id,
@@ -56,16 +57,11 @@ const ProdukteTable = () => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
 
-  /* ---------------- FETCH PRODUCTS ---------------- */
-
   const { data, isLoading } = useQuery({
     queryKey: ["products", page, search],
     queryFn: async () => {
       const res = await api.get("/api/products/partner/", {
-        params: {
-          page,
-          search,
-        },
+        params: { page, search },
       });
       return res.data;
     },
@@ -77,23 +73,23 @@ const ProdukteTable = () => {
 
   const totalPages = Math.ceil((data?.count ?? 0) / ITEMS_PER_PAGE);
 
-  /* ---------------- TOGGLE STATUS (UI ONLY) ---------------- */
-
   const toggleStatus = (id: number) => {
-    // UI-only toggle; backend PATCH can be added later
     setEditingProduct(null);
   };
 
   if (isLoading) {
-    return <div className="p-6">Loading…</div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader />
+      </div>
+    );
   }
 
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-full bg-white px-6 md:px-8 py-8 md:py-10 rounded-xl shadow">
-
         {/* HEADER */}
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6">
           <div>
             <h1 className="text-2xl font-semibold text-gray-900">
               Produktübersicht
@@ -111,11 +107,67 @@ const ProdukteTable = () => {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="w-64 px-4 py-2 border border-gray-300 rounded-lg text-sm"
+            className="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg text-sm"
           />
         </div>
 
-        {/* DESKTOP TABLE */}
+        {/* ---------------- MOBILE CARDS ---------------- */}
+        <div className="md:hidden space-y-4">
+          {products.map((p) => (
+            <div
+              key={p.id}
+              className="border border-gray-200 rounded-xl p-4 bg-white shadow-sm"
+            >
+              <div className="flex justify-between items-start">
+                <div>
+                  <h3 className="font-semibold text-gray-900">{p.name}</h3>
+                  <p className="text-sm text-gray-500">{p.brand}</p>
+                  <p className="text-sm text-gray-500">{p.category}</p>
+                </div>
+
+                <button
+                  onClick={() => setEditingProduct(p)}
+                  className="text-green-600 hover:bg-gray-100 p-1 rounded"
+                >
+                  <Ellipsis size={18} />
+                </button>
+              </div>
+
+              <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <p className="text-gray-400">Preis</p>
+                  <p className="font-medium">€{p.price}</p>
+                </div>
+
+                <div>
+                  <p className="text-gray-400">Lager</p>
+                  <p className="font-medium">{p.stock}</p>
+                </div>
+
+                <div>
+                  <p className="text-gray-400">Kanäle</p>
+                  <div className="flex gap-2 mt-1">
+                    {p.shop.map((c) => (
+                      <ChannelBadge key={c} type={c} />
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-gray-400">Status</p>
+                  <div className="mt-1">
+                    <StatusToggle
+                      checked={p.isActive}
+                      onChange={() => toggleStatus(p.id)}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* ---------------- DESKTOP TABLE ---------------- */}
         <div className="hidden md:block border border-gray-100 rounded-xl overflow-x-auto">
           <table className="w-full">
             <thead className="bg-gray-50 text-sm border-b border-gray-100">
@@ -188,7 +240,6 @@ const ProdukteTable = () => {
         </div>
       </div>
 
-      {/* EDIT MODAL */}
       {editingProduct && (
         <EditProductModal
           product={editingProduct}

@@ -5,6 +5,7 @@ import CreateWarehouseModal from "../Components/LagerAndStandorte/CreateWarehous
 import { useLanguageStore } from "../store/useLanguageStore";
 import { useWarehouses } from "../hooks/useWarehouses";
 import { useCreateWarehouse } from "../hooks/useCreateWarehouse";
+import Loader from "../Components/Loader";
 
 const Lager = () => {
   const lang = useLanguageStore((state) => state.lang);
@@ -21,7 +22,14 @@ const Lager = () => {
     });
   };
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) {
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      <Loader />
+    </div>
+  );
+}
+
 
   return (
     <div className="space-y-8">
