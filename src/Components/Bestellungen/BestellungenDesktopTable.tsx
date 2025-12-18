@@ -136,7 +136,9 @@ const BestellungenDesktopTable = ({
                       </div>
                     )}
 
-                    {Object.entries(statusMap).map(([key, value], idx) => (
+                    {Object.entries(statusMap)
+                      .filter(([key]) => !["pending", "confirmed"].includes(key))
+                      .map(([key, value], idx, filtered) => (
                       <button
                         key={key}
                         disabled={isUpdating}
@@ -148,9 +150,7 @@ const BestellungenDesktopTable = ({
                           setOpen(null);
                         }}
                         className={`block w-full px-4 py-2 text-left text-sm hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors ${
-                          idx < Object.entries(statusMap).length - 1
-                            ? "border-b border-gray-100"
-                            : ""
+                          idx < filtered.length - 1 ? "border-b border-gray-100" : ""
                         }`}
                       >
                         {isUpdating ? "Updating..." : value.label}
