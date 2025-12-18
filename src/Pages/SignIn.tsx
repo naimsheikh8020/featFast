@@ -9,6 +9,7 @@ import { useNavigate } from "react-router-dom";
 type SignInForm = {
   email: string;
   password: string;
+  root?: string;
 };
 
 const SignIn = () => {
@@ -19,17 +20,32 @@ const SignIn = () => {
   const {
     register,
     handleSubmit,
+    setError,
+    clearErrors,
     formState: { errors },
   } = useForm<SignInForm>();
 
   const { mutate: login, isPending } = useMutation({
     mutationFn: loginRequest,
+
     onSuccess: (data) => {
+      clearErrors();
       setAuth(data.user, data.access, data.refresh);
       navigate("/");
     },
-    onError: () => {
-      alert("Login failed");
+
+    onError: (error: any) => {
+      clearErrors();
+
+      const message =
+        error?.response?.data?.detail ||
+        error?.response?.data?.message ||
+        "Invalid email or password";
+
+      setError("root", {
+        type: "server",
+        message,
+      });
     },
   });
 
@@ -46,42 +62,54 @@ const SignIn = () => {
         </div>
 
         <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
-          {/* Email */}
+          {/* EMAIL */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Email
             </label>
 
             <div className="relative">
-              <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Mail
+                size={18}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              />
 
               <input
                 type="email"
                 placeholder="you@example.com"
                 className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-gray-900 focus:outline-none"
-                {...register("email", { required: "Email is required" })}
+                {...register("email", {
+                  required: "Email is required",
+                })}
               />
             </div>
 
             {errors.email && (
-              <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
+              <p className="mt-1 text-sm text-red-600">
+                {errors.email.message}
+              </p>
             )}
           </div>
 
-          {/* Password */}
+          {/* PASSWORD */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Password
             </label>
 
             <div className="relative">
-              <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Lock
+                size={18}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              />
 
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
                 className="w-full pl-10 pr-10 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-gray-900 focus:outline-none"
-                {...register("password", { required: "Password is required" })}
+                {...register("password", {
+                  required: "Password is required",
+                })}
               />
 
               <button
@@ -94,9 +122,18 @@ const SignIn = () => {
             </div>
 
             {errors.password && (
-              <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
+              <p className="mt-1 text-sm text-red-600">
+                {errors.password.message}
+              </p>
             )}
           </div>
+
+          {/* FORM ERROR (SERVER) */}
+          {errors.root && (
+            <p className="text-sm text-red-600 text-center">
+              {errors.root.message}
+            </p>
+          )}
 
           <button
             type="submit"

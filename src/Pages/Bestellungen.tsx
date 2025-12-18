@@ -4,6 +4,7 @@ import BestellungenTable from "../Components/Bestellungen/BestellungeTable";
 import Heading from "../Components/Heading/Heading";
 import { useLanguageStore } from "../store/useLanguageStore";
 import { useOrdersInfo } from "../hooks/useOrdersInfo";
+import Loader from "../Components/Loader";
 
 const Bestellungen = () => {
   const lang = useLanguageStore((state) => state.lang);
@@ -30,8 +31,13 @@ const Bestellungen = () => {
   };
 
   if (isLoading) {
-    return <div className="p-6">Loading orders…</div>;
-  }
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      <Loader />
+    </div>
+  );
+}
+
 
   if (isError || !data) {
     return (

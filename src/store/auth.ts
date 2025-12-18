@@ -1,11 +1,12 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { useLanguageStore } from "./useLanguageStore";
 
 type User = {
   id: number;
   email: string;
   role: string;
-  language?: string;
+  language?: "german" | "italian";
   name?: string;
 };
 
@@ -33,6 +34,11 @@ export const useAuthStore = create<AuthState>()(
           access,
           refresh,
         });
+
+        // 🔥 SINGLE SOURCE OF TRUTH
+        if (user.language) {
+          useLanguageStore.getState().setLang(user.language);
+        }
       },
 
       logout: () => {
@@ -41,11 +47,13 @@ export const useAuthStore = create<AuthState>()(
           access: null,
           refresh: null,
         });
+
+        // optional reset
+        useLanguageStore.getState().setLang("german");
       },
     }),
     {
       name: "auth-storage",
-
       onRehydrateStorage: () => (state) => {
         if (state) {
           state.hydrated = true;

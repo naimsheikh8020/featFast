@@ -11,6 +11,7 @@ import { useDashboard } from "../hooks/useDashboard";
 
 import { assets } from "../assets/assets";
 import { useAuthStore } from "../store/auth";
+import Loader from "../Components/Loader";
 
 const Dashboard = (): JSX.Element => {
   const lang = useLanguageStore((state) => state.lang);
@@ -24,9 +25,14 @@ const Dashboard = (): JSX.Element => {
     return <div className="p-6">Initializing...</div>;
   }
 
-  if (isLoading) {
-    return <div className="p-6">Loading dashboard...</div>;
-  }
+ if (isLoading) {
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      <Loader />
+    </div>
+  );
+}
+
 
   if (isError || !data) {
     return (

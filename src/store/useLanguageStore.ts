@@ -1,14 +1,25 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
-type AppLanguage = "german" | "italian";
+export type AppLanguage = "german" | "italian";
 
-export const useLanguageStore = create<{
+interface LanguageState {
   lang: AppLanguage;
   setLang: (lang: AppLanguage) => void;
-}>((set) => ({
-  lang: "german", 
-  setLang: (lang) => set({ lang }),
-}));
+}
+
+export const useLanguageStore = create<LanguageState>()(
+  persist(
+    (set) => ({
+      lang: "german",
+      setLang: (lang) => set({ lang }),
+    }),
+    {
+      name: "language-storage",
+    }
+  )
+);
+
 // import { create } from "zustand";
 
 // export const useLanguageStore = create((set) => ({
